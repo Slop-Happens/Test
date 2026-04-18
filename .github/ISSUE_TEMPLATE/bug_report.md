@@ -1,30 +1,29 @@
 ---
 name: Bug report
-about: Report a reproducible defect in the dummy repository
-title: "[Bug] Discount calculation fails for VIP bulk orders"
+about: Report a reproducible defect in the demo Go repository
+title: "[Bug] Division by zero panic in MustDivide"
 labels: bug
 assignees: ""
 ---
 
 ## Summary
 
-`calculate_discounted_total` returns the wrong value when a customer is both VIP and eligible for the bulk discount.
+`MustDivide` panics when the divisor is `0`.
 
 ## Steps to reproduce
 
-1. Run `python3 -m unittest discover -s tests -v`
-2. Observe the failing tests in `tests/test_discounts.py`
+1. Run `go run .`
+2. Observe the panic after the program processes the zero input
 
 ## Expected result
 
-- VIP customers should receive the extra discount on top of the bulk discount.
-- Orders with quantity `0` should return `0.0`
+- The application should handle invalid divisors safely.
+- A zero divisor should not crash the process.
 
 ## Actual result
 
-- VIP bulk orders return `90.0` instead of `85.5`
-- Empty orders return `4.99` instead of `0.0`
+- The process panics with `runtime error: integer divide by zero`.
 
 ## Notes
 
-This repository is intentionally broken for issue-triage testing.
+This repository intentionally contains a small bug so it can be used as a Varsynth demo target.

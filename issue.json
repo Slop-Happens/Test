@@ -1,0 +1,23 @@
+{
+  "id": "TEST-1",
+  "title": "panic: runtime error: integer divide by zero",
+  "message": "The app crashes when main passes 0 into MustDivide without validating the divisor first.",
+  "service": "test-demo-service",
+  "environment": "development",
+  "stack_frames": [
+    {
+      "file": "internal/math/math.go",
+      "line": 5,
+      "function": "MustDivide",
+      "module": "github.com/Slop-Happens/Test/internal/math",
+      "in_app": true
+    },
+    {
+      "file": "main.go",
+      "line": 11,
+      "function": "main",
+      "module": "github.com/Slop-Happens/Test",
+      "in_app": true
+    }
+  ]
+}
